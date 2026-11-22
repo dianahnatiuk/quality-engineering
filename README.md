@@ -1,56 +1,33 @@
-# Лабораторна №3: Maintainability Refactoring та Software Supply Chain Security
+# labs3 — навчальний сервіс замовлень
 
-Навчальний сервіс замовлень (`GET /api/order/{id}` + зовнішня залежність Pricing Service) із Лабораторної №2,
-розширений для Лабораторної №3. Стек: **Java 21+, Maven, JUnit 5, Log4j 2**.
+**Що це:** сервіс, що повертає ціну замовлення (`GET /api/order/{id}`) від зовнішнього Pricing Service зі стійкістю до збоїв (Retry + Fallback). Поруч — модулі ЛР№4–9: приватність даних, рефакторинг замовлення (checkout), аудит метрик, фінансова модель техборгу.
+**Для кого:** розробники та QA навчального курсу з якості ПЗ; бізнес-цінність — демонстрація надійності та вимірюваної якості коду.
+**Стек:** Java 21, Maven, JUnit 5, Log4j 2 (2.26.1).
 
-## Вимоги
-| Інструмент | Для чого | Встановлення |
-|---|---|---|
-| JDK 21+ , Maven 3.9+ | збірка і тести | у вас вже є JDK 23; Maven — вбудований в IntelliJ або окремо |
-| Git | історія, hook | https://git-scm.com |
-| **OSV-Scanner** | SCA (залежності) | реліз `google/osv-scanner` на GitHub (`osv-scanner_windows_amd64.exe` → у PATH), або `scoop install osv-scanner` |
-| **Gitleaks** | пошук секретів | реліз `gitleaks/gitleaks` на GitHub (zip для Windows → у PATH), або `scoop install gitleaks` / `winget search gitleaks` |
+## Швидкий старт (новачок)
+1. `git clone https://github.com/dianahnatiuk/quality-engineering.git`, `git checkout lab3`, `cd labs3` (робота ведеться в гілці `lab3`).
+2. Скопіюйте `.env.example` у `.env`, вкажіть `PRICING_API_KEY`.
+3. `mvn test` (спершу зупиніть сервіси на портах 9000/9001).
+4. Запустіть у IDEA `lab2.service.ExternalService` (:9001), потім `lab2.service.MainService` (:9000).
+5. `GET http://127.0.0.1:9000/api/order/42` (або `requests.http`).
 
-## Структура
-```
-pom.xml                          Maven: Log4j (direct), JUnit 5 (test)
-src/main/java/lab2/...           сервіси, resilience, loadtest, config
-src/test/java/lab2/...           автоматизовані тести (JUnit 5)
-tools/ComplexityMeter.java       аналізатор складності (Cognitive + Cyclomatic), quality gate
-tools/SecretTrapDemo.java        краш-тест для secret scanner (синтетичний секрет)
-scripts/sca-audit.*              SCA-аудит (OSV-Scanner + dependency:tree)
-scripts/hooks/pre-commit         hook: Gitleaks перевіряє staged-зміни
-scripts/install-hooks.*          одноразове підключення hook
-scripts/secret-scan.cmd          ручний запуск (staged / history)
-.gitleaks.toml                   правила сканера (стандартні + власне)
-.env.example                     шаблон конфігурації БЕЗ значень (.env — в .gitignore)
-docs/metrics/before|after.txt    метрики складності до/після
-docs/sca/TRIAGE.md               профіль ризиків і CVE-тріаж
-docs/DEMO.md                     сценарій захисту на 5 хвилин
-```
-
-## Git-теги (стани для демонстрації)
-| Тег | Стан |
+## Документація
+| Питання | Документ |
 |---|---|
-| `refactor-before` | вихідний код + захисні тести + baseline-метрики |
-| `refactor-after`  | після рефакторингу `LoadTest.run()` |
-| `sca-before`      | залежність `log4j-core 2.14.1` (вразлива) |
-| `sca-after`       | `log4j 2.24.3` |
-| `secrets-ready`   | secret scanner, hook і безпечна конфігурація налаштовані |
+| Як влаштовано? | [docs/sdd.md](docs/sdd.md) |
+| Де і як розгорнуто, CI, RTO/RPO? | [docs/isd.md](docs/isd.md) |
+| Чому такі рішення? | [docs/architecture/adr/](docs/architecture/adr/) |
+| Хто і коли оновлює документи? | [docs/maintenance.md](docs/maintenance.md) |
+| Які тести є і як їх запустити? | [docs/testing.md](docs/testing.md) |
+| Передача системи команді супроводу | [docs/handover.md](docs/handover.md) |
+| Сценарій захисту ЛР№3 | [docs/DEMO.md](docs/DEMO.md) |
+| ЛР№8 / ЛР№9 | [LAB8-README.md](LAB8-README.md), [LAB9-README.md](LAB9-README.md) |
 
 ## Команди
 ```
-mvn test                                                         # усі тести
-java -Dstdout.encoding=UTF-8 tools/ComplexityMeter.java src/main/java            # метрики складності
-java -Dstdout.encoding=UTF-8 tools/ComplexityMeter.java src/main/java --fail-over # quality gate (код 1, якщо Cognitive>15 або Cyclomatic>10)
-scripts\sca-audit.cmd                                            # SCA (Windows);  sh scripts/sca-audit.sh (Linux/macOS)
-scripts\install-hooks.cmd                                        # підключити pre-commit hook (один раз)
-scripts\secret-scan.cmd staged | history                         # ручна перевірка секретів
+mvn test
+java -Dstdout.encoding=UTF-8 tools/ComplexityMeter.java src/main/java --fail-over   # quality gate
+scripts\sca-audit.cmd        # SCA (OSV-Scanner)
+scripts\secret-scan.cmd staged | history
 ```
-
-**Увага:** тести `LoadTestCharacterizationTest` піднімають сервіси на портах 9000/9001 — зупиніть
-`ExternalService`/`MainService` у IDE перед `mvn test`.
-
-## Змінні середовища
-`PRICING_API_KEY` — ключ клієнта Pricing Service. Скопіюйте `.env.example` у `.env` і впишіть значення
-(файл ігнорується git). У IntelliJ: Run Configuration → *Environment variables* → вибрати `.env`.
+Git-теги: `lab2-final`, `lab3-baseline`, `lab3-refactor-before|after`, `lab3-sca-before|after`, `lab3-secrets-ready`, `lab3-docs`, `lab3-ready`.
