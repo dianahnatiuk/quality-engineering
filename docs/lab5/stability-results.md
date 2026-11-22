@@ -1,4 +1,4 @@
-> **DEPRECATED (2026-11-22):** архівний запис, не підтримується. ив. docs/lab10/task1-audit.md.
+> **DEPRECATED (2026-11-22):** archived record, not maintained. See docs/lab10/task1-audit.md.
 
 | Сценарій | --cpus | --memory | шум | p95, мс (медіана) | p95 мін–макс | Error Rate % (медіана) | RPS (медіана) | RAM пік, МБ | FAIL з N |
 |---|---|---|---|---|---|---|---|---|---|

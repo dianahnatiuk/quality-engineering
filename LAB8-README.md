@@ -1,4 +1,4 @@
-> **DEPRECATED (2026-11-22):** архівний запис, не підтримується. ив. docs/lab10/task1-audit.md.
+> **DEPRECATED (2026-11-22):** archived record, not maintained. See docs/lab10/task1-audit.md.
 
 # ЛР8 — пакет файлів (Java 21, проєкт labs3)
 

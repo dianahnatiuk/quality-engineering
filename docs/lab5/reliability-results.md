@@ -1,4 +1,4 @@
-> **DEPRECATED (2026-11-22):** архівний запис, не підтримується. ив. docs/lab10/task1-audit.md.
+> **DEPRECATED (2026-11-22):** archived record, not maintained. See docs/lab10/task1-audit.md.
 
 # Reliability Report (автогенерація 2026-11-02 01:13:38)
 
