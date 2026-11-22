@@ -1,3 +1,5 @@
+> **DEPRECATED (2026-11-22):** архівний запис, не підтримується. ив. docs/lab10/task1-audit.md.
+
 # Лабораторна робота №5. Enterprise-стратегія аудиту за GQM та валідація метрик
 
 **Проєкт:** сервіс замовлень `GET /api/order/{id}` + зовнішня залежність Pricing Service (ЛР№2–4), Java 21, Maven, JUnit 5, Log4j 2.

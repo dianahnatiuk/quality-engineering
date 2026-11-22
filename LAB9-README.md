@@ -11,7 +11,7 @@
 | `scripts/lab9/run-simulator.cmd` / `.sh` | Запуск симулятора з параметрами за замовчуванням |
 | `docs/lab9/report.json` | Сира JSON-відповідь SonarCloud |
 | `docs/lab9/FINANCIAL_LEDGER.md` | Згенерований Financial Quality Ledger |
-| `docs/lab9/REPORT.md` | Звіт з лабораторної |
+| `docs/lab9/Report.md` | Звіт з лабораторної |
 | `docs/lab9/screenshots/` | Скріншоти до звіту |
 
 ## Запуск (з кореня проєкту)

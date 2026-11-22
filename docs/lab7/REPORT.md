@@ -1,3 +1,5 @@
+> **DEPRECATED (2026-11-22):** архівний запис, не підтримується. ив. docs/lab10/task1-audit.md.
+
 # Лабораторна робота №7: Інформаційна складність за Чепіним та Hotspots у CI/CD
 
 > Об'єкт: `lab2.resilience.ResilientPricingClient` (інтеграційний контур: виклик зовнішнього Pricing Service).

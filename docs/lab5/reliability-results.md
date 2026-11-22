@@ -1,3 +1,5 @@
+> **DEPRECATED (2026-11-22):** архівний запис, не підтримується. ив. docs/lab10/task1-audit.md.
+
 # Reliability Report (автогенерація 2026-11-02 01:13:38)
 
 Файл: `src/main/java/lab2/resilience/ResilientPricingClient.java` · локальний java: `scripts/lab5/reliability.sh: line 51: java: command not found`
