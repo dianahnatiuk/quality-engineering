@@ -68,6 +68,7 @@ public final class MainService {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 512);
         server.createContext("/api/order/", new OrderHandler());
         server.createContext("/control", new ControlHandler());
+        server.createContext("/api/health", new HealthHandler());
         // Обмежений пул воркерів імітує реальний прикладний сервер (наприклад,
         // Tomcat/Undertow) з фіксованою кількістю робочих потоків, а НЕ
         // необмежений thread-per-request, що дозволяє коректно спостерігати
@@ -152,6 +153,28 @@ public final class MainService {
                 }
             }
             respond(ex, 200, "{\"resilienceEnabled\":" + resilienceEnabled.get() + "}");
+        }
+    }
+
+    private final class HealthHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange ex) throws IOException {
+            boolean pricingUp;
+            try {
+                HttpRequest req = HttpRequest.newBuilder()
+                        .uri(URI.create("http://" + EXTERNAL_HOST + ":" + EXTERNAL_PORT + "/control"))
+                        .timeout(Duration.ofMillis(300))
+                        .GET()
+                        .build();
+                pricingUp = httpClient.send(req, HttpResponse.BodyHandlers.discarding()).statusCode() == 200;
+            } catch (IOException e) {
+                pricingUp = false;
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                pricingUp = false;
+            }
+            respond(ex, pricingUp ? 200 : 503,
+                    "{\"status\":\"" + (pricingUp ? "UP" : "DEGRADED") + "\",\"pricing\":\"" + (pricingUp ? "UP" : "DOWN") + "\"}");
         }
     }
 
