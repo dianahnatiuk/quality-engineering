@@ -52,3 +52,7 @@ Content-Type: application/json
 
 ### 9. Перевірка: нормальна відповідь, degraded=false, attempts=1
 GET http://127.0.0.1:9000/api/order/3
+
+###
+GET http://127.0.0.1:9000/api/health
+

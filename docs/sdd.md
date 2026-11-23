@@ -30,7 +30,7 @@ C4Container
 
 | Компонент | Відповідальність | Взаємодіє з (залежності) | Розгортання (ISD) |
 |---|---|---|---|
-| `lab2.service.MainService` | Критичний ендпоінт `GET /api/order/{id}`; перемикач resilience `POST /control` | → `ResilientPricingClient`, → `ExternalService`, `PricingClientConfig` | [isd §2](isd.md#2-середовища) |
+| `lab2.service.MainService` | Критичний ендпоінт `GET /api/order/{id}`; перемикач resilience `POST /control`; readiness `GET /api/health` (перевіряє `ExternalService`) | → `ResilientPricingClient`, → `ExternalService`, `PricingClientConfig` | [isd §2](isd.md#2-середовища) |
 | `lab2.resilience.ResilientPricingClient` | Стратегія baseline/resilient (Lookup Table), Retry+backoff, Fallback | ← `MainService`; → `DependencyCall`, `ResilienceConfig`, `RetryPolicy`, `RetryContext`, `CallResult` | [isd §2](isd.md#2-середовища) |
 | `lab2.service.ExternalService` | Pricing Service: `GET /price/{id}`, режими `normal/delay/error500` | ← `MainService` | [isd §2](isd.md#2-середовища) |
 | `lab2.config.PricingClientConfig` | Ключ `PRICING_API_KEY` лише зі змінної середовища | ← `MainService` | [isd §3](isd.md#3-змінні-середовища-без-секретів) |
@@ -66,6 +66,7 @@ erDiagram
 |---|---|---|
 | MainService | `GET :9000/api/order/{id}` | 200 `{"orderId","price","degraded","attempts","message"}`; помилка: `{"orderId","error","attempts"}` з кодом з `CallResult.statusCode` |
 | MainService | `POST :9000/control` `{"resilience":true\|false}` | 200 `{"resilienceEnabled":bool}` |
+| MainService | `GET :9000/api/health` | 200 `{"status":"UP","pricing":"UP"}`; 503 `{"status":"DEGRADED","pricing":"DOWN"}`, якщо `GET :9001/control` недоступний (тайм-аут 300 мс) |
 | ExternalService | `GET :9001/price/{id}` | 200 `{"id","price"}`; 500 `{"error":...}` у режимі `error500` |
 | ExternalService | `GET\|POST :9001/control` `{"mode":"normal\|delay\|error500","delayMs":1500}` | 200 `{"mode","delayMs"}` |
 | `CheckoutService` (Java API) | `placeOrder(Order)` / `cancelOrder(Order)` | `OrderResult.ok(...)` або `failed("out of stock" \| "payment declined" \| "refund held")` |

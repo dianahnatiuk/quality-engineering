@@ -10,6 +10,7 @@
 3. `mvn test` (спершу зупиніть сервіси на портах 9000/9001).
 4. Запустіть у IDEA `lab2.service.ExternalService` (:9001), потім `lab2.service.MainService` (:9000).
 5. `GET http://127.0.0.1:9000/api/order/42` (або `requests.http`).
+6. Перевірка готовності: `GET http://127.0.0.1:9000/api/health` повертає 200 `{"status":"UP","pricing":"UP"}`, а якщо Pricing Service (:9001) не запущено — 503 `{"status":"DEGRADED","pricing":"DOWN"}`.
 
 ## Документація
 | Питання | Документ |
