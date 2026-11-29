@@ -34,7 +34,3 @@ tags: [ops]
 - [API-довідка](../api/index.md)
 - [Регламент підтримки](maintenance.md)
 - [CONTRIBUTING](CONTRIBUTING.md)
-
-[broken link](nonexistent.md)
-
-[Missing page](nonexistent.md)
