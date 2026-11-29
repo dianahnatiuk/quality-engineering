@@ -1,0 +1,220 @@
+{
+  "main": {
+    "id": "d9d4fa03064e01f3",
+    "type": "split",
+    "children": [
+      {
+        "id": "33fd55843c29a7e6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "84da8459668f88ef",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Граф"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "72d070f0c579be13",
+    "type": "split",
+    "children": [
+      {
+        "id": "c0e5928423c301be",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "042d8be2ad0ba0b4",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Файловий менеджер"
+            }
+          },
+          {
+            "id": "71e802b07b280edb",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Пошук"
+            }
+          },
+          {
+            "id": "bb9ec2531bc2e0ee",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Закладки"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "right": {
+    "id": "9fc101d6b0499bcd",
+    "type": "split",
+    "children": [
+      {
+        "id": "c65d160fef551b9d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9ebcf9b552d26aa4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Зворотні посилання"
+            }
+          },
+          {
+            "id": "a33037f483dfb4b1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Вихідні посилання"
+            }
+          },
+          {
+            "id": "d6b973a9509db454",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Мітки"
+            }
+          },
+          {
+            "id": "559071c86e953a43",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Всі властивості"
+            }
+          },
+          {
+            "id": "3415c954218b4446",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Вміст"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Відкрити провідник файлів": false,
+      "graph:Граф": false,
+      "canvas:Створити нове полотно": false,
+      "daily-notes:Сьогоднішня нотатка": false,
+      "templates:Вставити шаблон": false,
+      "command-palette:Відкрити меню команд": false,
+      "bases:Створити нову базу": false
+    }
+  },
+  "active": "84da8459668f88ef",
+  "lastOpenFiles": [
+    "site/api/javadoc/script-files/search-page.js",
+    "site/api/javadoc/script-files/search.js",
+    "site/api/javadoc/script-files/script.js",
+    "site/api/javadoc/script-files/jquery-ui.min.js",
+    "site/api/javadoc/script-files/jquery-3.7.1.min.js",
+    "site/api/javadoc/script-files",
+    "site/assets/swagger-ui/oauth2-redirect.js",
+    "site/assets/swagger-ui/oauth2-redirect.html",
+    "site/assets/swagger-ui",
+    "site/assets/javascripts/swagger-ui-standalone-preset.js.map",
+    "site/assets/javascripts/swagger-ui-standalone-preset.js",
+    "site/assets/images/favicon.png",
+    "site/api/javadoc/resource-files/x.png",
+    "site/api/javadoc/resource-files/link.svg",
+    "site/api/javadoc/resource-files/glass.png",
+    "site/api/javadoc/resource-files/copy.svg",
+    "docs/api/javadoc/legal/jqueryUI.md",
+    "docs/api/javadoc/legal/dejavufonts.md",
+    "docs/api/javadoc/legal/jquery.md",
+    "docs/api/javadoc/resource-files/x.png",
+    "docs/api/javadoc/resource-files/link.svg",
+    "docs/api/javadoc/resource-files/glass.png",
+    "docs/api/javadoc/resource-files/copy.svg",
+    "sdk-client/README.md",
+    "sdk-client/docs/OrdersApi.md",
+    "sdk-client/docs/HealthApi.md",
+    "sdk-client/docs/ControlApi.md",
+    "sdk-client/docs/OrderPrice.md",
+    "sdk-client/docs/Health.md",
+    "sdk-client/docs/Error.md",
+    "sdk-client/docs/ControlState.md",
+    "sdk-client/docs/ControlRequest.md"
+  ]
+}

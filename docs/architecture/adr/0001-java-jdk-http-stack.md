@@ -1,3 +1,11 @@
+---
+owner: dianahnatiuk
+status: published
+review_date: 2027-05-21
+adr_status: accepted
+tags: [architecture]
+---
+
 # ADR-0001: Стек Java 21 + вбудований JDK HTTP (без фреймворка)
 
 - **Статус:** accepted
@@ -19,3 +27,10 @@
 - (+) Мінімум залежностей (SCA стосується лише Log4j), відтворюваний bottleneck.
 - (−) JSON парсинг вручну (regex), немає валідації і маршрутизації — крихкий контракт.
 - (−) Не production-grade; для реального сервісу — переглянути (новий ADR, цей позначити superseded).
+
+## Див. також
+
+- [SDD](../sdd.md)
+- [ISD](../isd.md)
+- [ADR-0002](0002-retry-fallback-value-objects.md)
+- [ADR-0004](0004-api-first-openapi.md)

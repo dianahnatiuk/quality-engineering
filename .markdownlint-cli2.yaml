@@ -1,0 +1,23 @@
+# Лінт лише тих документів, що входять у піраміду (архів lab* не перевіряється).
+# Запуск: npx markdownlint-cli2   (глоби беруться звідси)
+# Автовиправлення частини зауважень: npx markdownlint-cli2 --fix
+config:
+  default: true
+  MD013: false            # довжина рядка (таблиці)
+  MD022: false            # порожні рядки навколо заголовків (старі ADR/SDD)
+  MD024: { siblings_only: true }
+  MD031: false
+  MD032: false
+  MD033: false            # inline HTML (<swagger-ui .../>)
+  MD036: false
+  MD040: false
+  MD041: false
+  MD051: false            # фрагменти посилань з кирилицею
+  MD058: false
+  MD060: false
+globs:
+  - "README.md"
+  - "docs/index.md"
+  - "docs/developer/**/*.md"
+  - "docs/api/index.md"
+  - "docs/architecture/**/*.md"

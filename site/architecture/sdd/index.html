@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Документація навчального Java-сервісу замовлень (Documentation as Code)" name="description"/>
+<link href="https://dianahnatiuk.github.io/quality-engineering/architecture/sdd/" rel="canonical"/>
+<link href="../../api/" rel="prev"/>
+<link href="../isd/" rel="next"/>
+<link href="../../assets/images/favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.2" name="generator"/>
+<title>SDD - labs3: Quality Engineering</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+</head>
+<body dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#sdd--system-design-document">
+          Перейти до змісту
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header md-header--shadow" data-md-component="header">
+<nav aria-label="Хедер" class="md-header__inner md-grid">
+<a aria-label="labs3: Quality Engineering" class="md-header__button md-logo" data-md-component="logo" href="../.." title="labs3: Quality Engineering">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            labs3: Quality Engineering
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              SDD
+            
+          </span>
+</div>
+</div>
+</div>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Пошук" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Пошук" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Шукати" class="md-search__options">
+<button aria-label="Очистити" class="md-search__icon md-icon" tabindex="-1" title="Очистити" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Пошук розпочато
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/dianahnatiuk/quality-engineering" title="Перейти до вихідного коду">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    dianahnatiuk/quality-engineering
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Навігація" class="md-nav md-nav--primary" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="labs3: Quality Engineering" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="labs3: Quality Engineering">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+</a>
+    labs3: Quality Engineering
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/dianahnatiuk/quality-engineering" title="Перейти до вихідного коду">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    dianahnatiuk/quality-engineering
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Головна
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Developer Docs
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Docs
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/CONTRIBUTING/">
+<span class="md-ellipsis">
+    
+  
+    Внесок у проєкт (CONTRIBUTING)
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/testing/">
+<span class="md-ellipsis">
+    
+  
+    Тести
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/maintenance/">
+<span class="md-ellipsis">
+    
+  
+    Регламент підтримки
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/handover/">
+<span class="md-ellipsis">
+    
+  
+    Handover
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_2_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Архів
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Архів
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../developer/legacy-readme-lab3/">
+<span class="md-ellipsis">
+    
+  
+    Старий README (ЛР№3)
+  
+
+    
+  </span>
+<span class="md-status md-status--deprecated"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    API Docs
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_3_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    API Docs
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../api/">
+<span class="md-ellipsis">
+    
+  
+    Довідка API
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Architecture Docs
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_4_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Docs
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    SDD
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    SDD
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+<nav aria-label="Зміст" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-c4--діаграма-контейнерів">
+<span class="md-ellipsis">
+      
+        1. C4 — діаграма контейнерів
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-компоненти">
+<span class="md-ellipsis">
+      
+        2. Компоненти
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-модель-даних">
+<span class="md-ellipsis">
+      
+        3. Модель даних
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-api-контракти">
+<span class="md-ellipsis">
+      
+        4. API-контракти
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#див-також">
+<span class="md-ellipsis">
+      
+        Див. також
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../isd/">
+<span class="md-ellipsis">
+    
+  
+    ISD
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../audience-matrix/">
+<span class="md-ellipsis">
+    
+  
+    Матриця аудиторій
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle" id="__nav_4_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    ADR
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_4_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_4_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    ADR
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/0001-java-jdk-http-stack/">
+<span class="md-ellipsis">
+    
+  
+    ADR-0001 JDK HTTP
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/0002-retry-fallback-value-objects/">
+<span class="md-ellipsis">
+    
+  
+    ADR-0002 Retry/Fallback
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/0003-documentation-as-code/">
+<span class="md-ellipsis">
+    
+  
+    ADR-0003 Docs as Code
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../adr/0004-api-first-openapi/">
+<span class="md-ellipsis">
+    
+  
+    ADR-0004 API-first
+  
+
+    
+  </span>
+<span class="md-status md-status--published"></span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Зміст" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#1-c4--діаграма-контейнерів">
+<span class="md-ellipsis">
+      
+        1. C4 — діаграма контейнерів
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#2-компоненти">
+<span class="md-ellipsis">
+      
+        2. Компоненти
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#3-модель-даних">
+<span class="md-ellipsis">
+      
+        3. Модель даних
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#4-api-контракти">
+<span class="md-ellipsis">
+      
+        4. API-контракти
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#див-також">
+<span class="md-ellipsis">
+      
+        Див. також
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="sdd--system-design-document">SDD — System Design Document</h1>
+<p><strong>Система:</strong> навчальний сервіс замовлень (labs3). <strong>Власник:</strong> dianahnatiuk. <strong>Статус:</strong> актуальний на 2026-11-22.
+Інфраструктура: <a href="../isd/">isd.md</a>. Рішення: <a href="../adr/0001-java-jdk-http-stack/">ADR-0001</a>, <a href="../adr/0002-retry-fallback-value-objects/">ADR-0002</a>.</p>
+<h2 id="1-c4--діаграма-контейнерів">1. C4 — діаграма контейнерів</h2>
+<pre class="mermaid"><code>C4Container
+  title labs3 — контейнери
+  Person(user, "Користувач / QA", "curl, requests.http, LoadTest")
+  System_Boundary(sys, "labs3") {
+    Container(main, "MainService", "Java 21, JDK HttpServer, :9000", "GET /api/order/{id}, POST /control")
+    Container(ext, "ExternalService (Pricing)", "Java 21, JDK HttpServer, :9001", "GET /price/{id}, fault injection")
+    Container(checkout, "CheckoutService (lab8)", "Java, бібліотека", "Оркестрація замовлення через порти")
+    Container(sim, "FinancialSimulator (lab9)", "Java CLI", "TDD, Principal, NPV, Quality Gate")
+    Container(tools, "tools/*", "Java source-launcher", "ComplexityMeter, HotspotMatrix, CkMetrics")
+  }
+  System_Ext(sonar, "SonarCloud", "Метрики якості")
+  System_Ext(gha, "GitHub Actions", "hotspots.yml")
+  Rel(user, main, "HTTP/JSON")
+  Rel(main, ext, "HTTP/JSON + X-Api-Key")
+  Rel(sim, sonar, "report.json (fetch-report)")
+  Rel(gha, tools, "збирає й запускає")
+</code></pre>
+<p>Сховищ даних немає: <code>ExternalService</code> імітує БД (семафор <code>DB_POOL_SIZE=4</code>), знімки метрик — файли в <code>docs/</code>.</p>
+<h2 id="2-компоненти">2. Компоненти</h2>
+<table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Відповідальність</th>
+<th>Взаємодіє з (залежності)</th>
+<th>Розгортання (ISD)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lab2.service.MainService</code></td>
+<td>Критичний ендпоінт <code>GET /api/order/{id}</code>; перемикач resilience <code>POST /control</code>; readiness <code>GET /api/health</code> (перевіряє <code>ExternalService</code>)</td>
+<td>→ <code>ResilientPricingClient</code>, → <code>ExternalService</code>, <code>PricingClientConfig</code></td>
+<td><a href="../isd/#2-середовища">isd §2</a></td>
+</tr>
+<tr>
+<td><code>lab2.resilience.ResilientPricingClient</code></td>
+<td>Стратегія baseline/resilient (Lookup Table), Retry+backoff, Fallback</td>
+<td>← <code>MainService</code>; → <code>DependencyCall</code>, <code>ResilienceConfig</code>, <code>RetryPolicy</code>, <code>RetryContext</code>, <code>CallResult</code></td>
+<td><a href="../isd/#2-середовища">isd §2</a></td>
+</tr>
+<tr>
+<td><code>lab2.service.ExternalService</code></td>
+<td>Pricing Service: <code>GET /price/{id}</code>, режими <code>normal/delay/error500</code></td>
+<td>← <code>MainService</code></td>
+<td><a href="../isd/#2-середовища">isd §2</a></td>
+</tr>
+<tr>
+<td><code>lab2.config.PricingClientConfig</code></td>
+<td>Ключ <code>PRICING_API_KEY</code> лише зі змінної середовища</td>
+<td>← <code>MainService</code></td>
+<td><a href="../isd/#3-змінні-середовища-без-секретів">isd §3</a></td>
+</tr>
+<tr>
+<td><code>lab2.loadtest.LoadTest</code></td>
+<td>Навантажувальний тест, p95/SLO</td>
+<td>→ <code>MainService</code></td>
+<td>локально</td>
+</tr>
+<tr>
+<td><code>lab8.service.CheckoutService</code></td>
+<td>Тонкий оркестратор <code>placeOrder</code> / <code>cancelOrder</code> (DIP, DI)</td>
+<td>→ <code>StockReserver</code>, <code>OrderPricer</code>, <code>PaymentProcessor</code>, <code>OrderFulfiller</code> (порти)</td>
+<td>бібліотека, <a href="../isd/#2-середовища">isd §2</a></td>
+</tr>
+<tr>
+<td><code>lab8.service.FulfillmentService</code></td>
+<td>Інвойс/кредит-нота, e-mail+SMS, бали лояльності</td>
+<td>← <code>CheckoutService</code> (як <code>OrderFulfiller</code>); → <code>InvoicePort</code>, <code>MessageChannel</code>×2, <code>LoyaltyPort</code></td>
+<td>бібліотека</td>
+</tr>
+<tr>
+<td><code>lab8.service.{Pricing,Payment,Stock}Service</code></td>
+<td>Реалізації портів <code>OrderPricer</code>, <code>PaymentProcessor</code>, <code>StockReserver</code></td>
+<td>← <code>CheckoutService</code>; → <code>lab8.infra.*</code></td>
+<td>бібліотека</td>
+</tr>
+<tr>
+<td><code>lab8.infra.*</code></td>
+<td>Адаптери (PaymentGateway, EmailSender, SmsSender, TaxCalculator…)</td>
+<td>← сервіси lab8</td>
+<td>бібліотека</td>
+</tr>
+<tr>
+<td><code>lab8.report.ReportEngine</code></td>
+<td>Композиція звітів (<code>AuditedReportService</code>, <code>PremiumReportService</code>)</td>
+<td><code>ReportService</code></td>
+<td>бібліотека</td>
+</tr>
+<tr>
+<td><code>lab4.*</code></td>
+<td>Згода, анонімізація, експорт даних, <code>PiiSanitizer</code></td>
+<td><code>Order</code>, <code>UserProfile</code>, <code>UserConsent</code></td>
+<td>бібліотека</td>
+</tr>
+<tr>
+<td><code>lab9.FinancialSimulator</code></td>
+<td>Фінансова модель техборгу</td>
+<td>← <code>docs/lab9/report.json</code> (SonarCloud)</td>
+<td><a href="../isd/#2-середовища">isd §2</a></td>
+</tr>
+<tr>
+<td><code>tools/*</code></td>
+<td>Метрики складності, churn, hotspots, CK</td>
+<td>← CI <code>hotspots.yml</code></td>
+<td>CI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-модель-даних">3. Модель даних</h2>
+<p>Персистентної БД немає. Ключові структури:</p>
+<p><pre class="mermaid"><code>erDiagram
+  ORDER ||--o{ ORDER_LINE : містить
+  ORDER ||--|| QUOTE : "оцінюється"
+  QUOTE ||--|| ORDER_RESULT : "дає"
+  ORDER { string id string email string phone }
+  QUOTE { double total }
+  ORDER_RESULT { string status string reference }
+  CALL_RESULT { bool success bool degraded double price int attempts int statusCode string message double elapsedMs }
+</code></pre>
+(Повні поля records <code>Order</code>, <code>OrderLine</code>, <code>Region</code> — див. <code>src/main/java/lab8/model/</code>; тут наведено лише ті, що використовуються в коді оркестраторів.)</p>
+<h2 id="4-api-контракти">4. API-контракти</h2>
+<table>
+<thead>
+<tr>
+<th>Контракт</th>
+<th>Запит</th>
+<th>Відповідь</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MainService</td>
+<td><code>GET :9000/api/order/{id}</code></td>
+<td>200 <code>{"orderId","price","degraded","attempts","message"}</code>; помилка: <code>{"orderId","error","attempts"}</code> з кодом з <code>CallResult.statusCode</code></td>
+</tr>
+<tr>
+<td>MainService</td>
+<td><code>POST :9000/control</code> <code>{"resilience":true\|false}</code></td>
+<td>200 <code>{"resilienceEnabled":bool}</code></td>
+</tr>
+<tr>
+<td>MainService</td>
+<td><code>GET :9000/api/health</code></td>
+<td>200 <code>{"status":"UP","pricing":"UP"}</code>; 503 <code>{"status":"DEGRADED","pricing":"DOWN"}</code>, якщо <code>GET :9001/control</code> недоступний (тайм-аут 300 мс)</td>
+</tr>
+<tr>
+<td>ExternalService</td>
+<td><code>GET :9001/price/{id}</code></td>
+<td>200 <code>{"id","price"}</code>; 500 <code>{"error":...}</code> у режимі <code>error500</code></td>
+</tr>
+<tr>
+<td>ExternalService</td>
+<td><code>GET\|POST :9001/control</code> <code>{"mode":"normal\|delay\|error500","delayMs":1500}</code></td>
+<td>200 <code>{"mode","delayMs"}</code></td>
+</tr>
+<tr>
+<td><code>CheckoutService</code> (Java API)</td>
+<td><code>placeOrder(Order)</code> / <code>cancelOrder(Order)</code></td>
+<td><code>OrderResult.ok(...)</code> або <code>failed("out of stock" \| "payment declined" \| "refund held")</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="див-також">Див. також</h2>
+<ul>
+<li><a href="../isd/">ISD</a></li>
+<li><a href="../adr/0001-java-jdk-http-stack/">ADR-0001</a></li>
+<li><a href="../adr/0002-retry-fallback-value-objects/">ADR-0002</a></li>
+<li><a href="../adr/0003-documentation-as-code/">ADR-0003</a></li>
+<li><a href="../audience-matrix/">Матриця аудиторій</a></li>
+<li><a href="../../api/">API-довідка</a></li>
+<li><a href="../../developer/testing/">Тести</a></li>
+</ul>
+<aside class="md-source-file">
+<span class="md-source-file__fact">
+<span class="md-icon" title="Востаннє оновлено">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 листопада 2026 р. 10:39:05 UTC">29 листопада 2026 р.</span>
+</span>
+<span class="md-source-file__fact">
+<span class="md-icon" title="Створено">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"></path></svg>
+</span>
+<span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="29 листопада 2026 р. 10:39:05 UTC">29 листопада 2026 р.</span>
+</span>
+</aside>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+<button class="md-top md-icon" data-md-component="top" hidden="" type="button">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Повернутись нагору
+</button>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+<script type="module">import mermaid from "https://unpkg.com/mermaid@10.9.1/dist/mermaid.esm.min.mjs";
+window.mermaidConfig = {default: {
+    startOnLoad: false
+}};</script></body>
+</html>

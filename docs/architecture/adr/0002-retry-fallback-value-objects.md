@@ -1,3 +1,11 @@
+---
+owner: dianahnatiuk
+status: published
+review_date: 2027-05-21
+adr_status: accepted
+tags: [architecture]
+---
+
 # ADR-0002: Retry з backoff + Fallback на незмінних Value Objects
 
 - **Статус:** accepted
@@ -19,3 +27,9 @@
 - (+) Менша складність, тестованість (`Sleeper` підміняється), немає нових залежностей.
 - (−) Fallback маскує збій: клієнт отримує 200 — потрібно дивитися на `degraded`.
 - (−) Немає circuit breaker: при тривалій відмові кожен запит повторює всі спроби. Тоді — новий ADR (цей стане superseded).
+
+## Див. також
+
+- [SDD](../sdd.md)
+- [ADR-0001](0001-java-jdk-http-stack.md)
+- [Тести (RetryValueObjectsTest)](../../developer/testing.md)

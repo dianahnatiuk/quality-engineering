@@ -1,0 +1,77 @@
+site_name: "labs3: Quality Engineering"
+site_description: Документація навчального Java-сервісу замовлень (Documentation as Code)
+site_url: https://dianahnatiuk.github.io/quality-engineering/
+repo_url: https://github.com/dianahnatiuk/quality-engineering
+repo_name: dianahnatiuk/quality-engineering
+edit_uri: edit/main/docs/
+
+# Архів попередніх лабораторних не входить у базу знань (піраміда = 4 рівні).
+exclude_docs: |
+  /lab*/
+  /sca/
+  /metrics/
+  /DEMO.md
+  /REPORT.md
+
+not_in_nav: |
+  /api/javadoc/
+
+theme:
+  name: material
+  language: uk
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
+
+plugins:
+  - search
+  - mermaid2:
+      version: 10.9.1
+  - swagger-ui-tag
+  - git-revision-date-localized:
+      type: date
+      locale: uk
+      enable_creation_date: true
+      fallback_to_build_date: true
+
+# Для режиму --strict: сторінка поза nav, мертве посилання, невідоме посилання = попередження.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: info
+
+
+nav:
+  - Головна: index.md
+  - Developer Docs:
+      - Внесок у проєкт (CONTRIBUTING): developer/CONTRIBUTING.md
+      - Тести: developer/testing.md
+      - Регламент підтримки: developer/maintenance.md
+      - Handover: developer/handover.md
+      - Архів:
+          - Старий README (ЛР№3): developer/legacy-readme-lab3.md
+  - API Docs:
+      - Довідка API: api/index.md
+  - Architecture Docs:
+      - SDD: architecture/sdd.md
+      - ISD: architecture/isd.md
+      - Матриця аудиторій: architecture/audience-matrix.md
+      - ADR:
+          - ADR-0001 JDK HTTP: architecture/adr/0001-java-jdk-http-stack.md
+          - ADR-0002 Retry/Fallback: architecture/adr/0002-retry-fallback-value-objects.md
+          - ADR-0003 Docs as Code: architecture/adr/0003-documentation-as-code.md
+          - ADR-0004 API-first: architecture/adr/0004-api-first-openapi.md

@@ -1,0 +1,17 @@
+extends: ["spectral:oas"]
+rules:
+  operation-description: error        # кожна операція має непорожній description
+  schema-has-example:                 # кожна схема має example
+    description: Кожна схема в components.schemas має example
+    severity: error
+    given: "$.components.schemas[*]"
+    then:
+      field: example
+      function: truthy
+  shared-error-schema:                # узгоджена схема помилок
+    description: У components.schemas має бути спільна схема Error
+    severity: error
+    given: "$.components.schemas"
+    then:
+      field: Error
+      function: truthy

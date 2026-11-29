@@ -1,0 +1,6 @@
+mkdocs>=1.6
+mkdocs-material
+pymdown-extensions
+mkdocs-git-revision-date-localized-plugin
+mkdocs-mermaid2-plugin
+mkdocs-swagger-ui-tag
