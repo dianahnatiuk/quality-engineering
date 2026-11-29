@@ -1,0 +1,92 @@
+name: docs
+
+# ЛР№11, Завдання 3: CI/CD-конвеєр документації. Правило "не збирається - не їде":
+# будь-який дефект документації (мертве посилання, сторінка поза nav, зламана
+# розмітка, помилка контракту) завершує job з Exit Code 1 і зупиняє публікацію.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NO_MKDOCS_2_WARNING: "1"   # вимикає банер про завершення підтримки Material
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Повна історія потрібна плагіну git-revision-date-localized (дати редагування)
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # 2. Python для MkDocs
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # 3. Node для markdownlint і Spectral
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # 4. Java для аудиту review_date (tools/ReviewDateAudit.java)
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # 5. mkdocs-material та плагіни
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 6. Стиль Markdown (правила й глоби в .markdownlint-cli2.yaml)
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2
+
+      # 7. Якість OpenAPI-контракту (правила в .spectral.yaml, поріг 0 errors)
+      - name: Lint OpenAPI contract
+        run: npx --yes @stoplight/spectral-cli lint docs/api/openapi.yaml
+
+      # 8. Безперервний аудит актуальності: перелік прострочених review_date
+      - name: Audit review_date
+        run: java -Dstdout.encoding=UTF-8 tools/ReviewDateAudit.java docs
+
+      # 9. Strict-збірка: будь-яке попередження дає Exit Code 1
+      - name: Build site (strict)
+        run: mkdocs build --strict
+
+      # 10. Артефакт для GitHub Pages (лише для push у головну гілку)
+      - name: Upload Pages artifact
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    # 11. Публікація тільки після зеленої збірки й тільки з головної гілки
+    needs: build
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
